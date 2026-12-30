@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Αρθρογραφία ΔΙΚΑΣΤΗΣ</title>
+<meta name="description" content="Αναζήτηση στην αρθρογραφία του ιστολογίου ΔΙΚΑΣΤΗΣ ανά περιεχόμενο και ανά αρθρογράφο.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171114);--ink:light-dark(#1c1418,#f1e9ec);--mut:light-dark(#66575e,#b5a4ab);--line:light-dark(#e4dade,#3b2d33);--top:light-dark(#6a1029,#4a0c1e);--acc:light-dark(#8d1537,#ff9db4);--mark:light-dark(#ffe08a,#6d5310);--soft:light-dark(#f8f1f3,#241a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header,main{padding-inline:max(16px,calc((100vw - 1080px)/2))}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.2;margin:0}
+.lnk{background:none;border:0;padding:0;color:var(--acc);text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:#fff;padding-top:26px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:600;margin-bottom:16px}
+.find{display:flex;gap:8px;background:#fff;border-radius:6px;color:#1c1418}
+.find:focus-within{outline:3px solid #ffb9c9;outline-offset:2px}
+#q{flex:1;border:0;background:none;padding:15px 16px;font-size:18px;outline:0;color:#1c1418}#q::placeholder{color:#75666c}
+#x{border:0;background:none;padding:0 16px;color:#6a1029;min-width:44px}
+.in{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;width:fit-content;cursor:pointer}
+.in input{width:20px;height:20px;accent-color:#ffb9c9}
+nav{display:flex;gap:4px;margin-top:8px}
+nav a{color:#fff;text-decoration:none;padding:12px 18px;border-radius:6px 6px 0 0;font-weight:500}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}nav a:focus-visible{outline-color:#fff}
+</style>
+<header><h1>Αρθρογραφία ΔΙΚΑΣΤΗΣ</h1>
+<div class="find"><input id="q" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" aria-label="Αναζήτηση" placeholder="Γράψε λέξεις, π.χ. προσωρινή κράτηση"><button id="x" hidden>Καθαρισμός</button></div>
+<label class="in"><input id="deep" type="checkbox" checked><span id="deepl">Αναζήτηση και μέσα στα κείμενα</span></label>
+<nav><a href="#arthra" id="n1">Άρθρα</a><a href="#arthrografoi" id="n2">Αρθρογράφοι</a></nav></header>
+<style>
+main{padding-block:20px 60px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.bar p{margin:0;flex:1 1 200px;font-weight:600}
+select,.btn{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.who{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;background:var(--soft);padding:16px 18px;border-radius:6px;margin-bottom:16px}
+.who h2{font-size:24px}.who p{margin:2px 0 0;color:var(--mut)}
+article{padding:18px 0;border-bottom:1px solid var(--line)}
+h3{font-size:19px;font-weight:600;overflow-wrap:anywhere}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline;color:var(--acc)}
+.by{margin:7px 0 0;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:15px}.by time,.by i{color:var(--mut);font-style:normal}
+.by .lnk{padding-block:3px}
+.sn{margin:8px 0 0;color:var(--mut);font-size:15px;max-width:78ch;overflow-wrap:anywhere}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+#more{margin:22px auto 0;display:block;padding-inline:26px;font-weight:600}
+.none{padding:36px 0;max-width:60ch}.none p{margin:6px 0 14px;color:var(--mut)}
+</style>
+<main><section id="v1">
+<div class="who" id="who" hidden><div><h2 id="wn"></h2><p id="wc"></p></div><button class="btn" id="wx">Όλοι οι αρθρογράφοι</button></div>
+<div class="bar"><p id="cnt" role="status">Φόρτωση άρθρων…</p>
+<select id="year" aria-label="Έτος"><option value="">Όλα τα έτη</option></select>
+<select id="sort" aria-label="Ταξινόμηση"><option value="new">Νεότερα πρώτα</option><option value="old">Παλαιότερα πρώτα</option><option value="az">Αλφαβητικά</option></select></div>
+<div id="list"></div><button class="btn" id="more" hidden>Περισσότερα</button></section>
+<style>
+.az{display:flex;flex-wrap:wrap;gap:2px;margin:12px 0 4px}.az button{min-width:40px;min-height:44px;border:0;background:none;color:var(--acc);font-weight:600;border-radius:6px}.az button:hover{background:var(--soft)}
+#auth{columns:300px 3;column-gap:36px;margin-top:10px}#auth h2{font-size:24px;color:var(--acc);padding:14px 0 4px;break-after:avoid;scroll-margin-top:12px}
+#auth button{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:baseline;min-height:44px;padding:9px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;break-inside:avoid}
+#auth button:hover{background:var(--soft)}#auth b{font-variant-numeric:tabular-nums;color:var(--mut);font-weight:500}
+</style>
+<section id="v2" hidden><div class="bar"><p id="acnt" role="status"></p><select id="asort" aria-label="Ταξινόμηση αρθρογράφων"><option value="az">Αλφαβητικά</option><option value="n">Με τα περισσότερα άρθρα</option></select></div>
+<div class="az" id="az"></div><div id="auth"></div></section></main>
+<script>
+{
+const $=i=>document.getElementById(i),SITE='https://dikastis.blogspot.com',PAGE=40;
+// Same length in and out, so match positions fit the original text
+const cache={},fold=s=>{let o='';for(let i=0;i<s.length;i++){const c=s[i];o+=cache[c]??=(()=>{const d=c.normalize('NFD')[0].toLowerCase();return d==='ς'?'σ':d==='µ'?'μ':d.length===1?d:c})()}return o};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=d=>d.split('-').reverse().map(Number).join('/');
+const sur=a=>{const w=a.split(' ');return w[w.length-1]+' '+a};
+const cmp=new Intl.Collator('el').compare,num=n=>n.toLocaleString('el-GR');
+let P=[],A=[],Y=null,who='',only='',shown=PAGE,hits=[],terms=[],busy=null;
+const fx=p=>p.x??=fold(p.r||'');
+const parse=q=>[...fold(q.normalize('NFC')).matchAll(/["«“]([^"»”]+)["»”]|[^\s"«»“”,]+/g)].map(m=>(m[1]||m[0]).trim()).filter(Boolean);
+const hl=(s,f,ts)=>{const r=[];for(const t of ts){let i=-1;while((i=f.indexOf(t,i+1))>=0)r.push([i,i+t.length])}r.sort((a,b)=>a[0]-b[0]);let o='',p=0;for(const[a,b]of r){if(b<=p)continue;const k=Math.max(a,p);o+=esc(s.slice(p,k))+'<mark>'+esc(s.slice(k,b))+'</mark>';p=b}return o+esc(s.slice(p))};
+const snip=i=>{const s=P[i].r||'',f=fx(P[i]);let at=-1;for(const t of terms){const k=f.indexOf(t);if(k>=0&&!P[i].h.includes(t)){at=k;break}}if(at<0)return'';let a=Math.max(0,at-90),b=Math.min(s.length,at+190);if(a)a=s.indexOf(' ',a)+1;if(b<s.length)b=s.lastIndexOf(' ',b);return(a?'… ':'')+hl(s.slice(a,b),f.slice(a,b),terms)+(b<s.length?' …':'')};
+const card=i=>{const p=P[i],sn=$('deep').checked&&terms.length?snip(i):'';return`<article data-i="${i}"><h3><a href="${esc(SITE+p.u)}" target="_blank" rel="noopener">${hl(p.t,p.ft,terms)}</a></h3><p class="by"><time datetime="${esc(p.d)}">${day(p.d)}</time>${p.a.map(a=>`<button class="lnk" data-a="${esc(a)}">${hl(a,fold(a),terms)}</button>`).join('')}${p.n?`<i>${esc(p.n)}</i>`:''}</p>${sn?`<p class="sn">${sn}</p>`:''}${window.cardTools?cardTools(p):''}</article>`};
+function posts(){
+ terms=parse($('q').value);const y=$('year').value,deep=$('deep').checked;if(terms.length&&deep)texts();
+ hits=[];P.forEach((p,i)=>{if(who&&!p.a.includes(who)||only&&!window.onlyTest(p,only)||y&&!p.d.startsWith(y))return;if(terms.every(t=>p.h.includes(t)||deep&&fx(p).includes(t)))hits.push(i)});
+ const s=$('sort').value;if(s==='old')hits.reverse();if(s==='az')hits.sort((a,b)=>cmp(P[a].t.replace(/^[^\p{L}\d]+/u,''),P[b].t.replace(/^[^\p{L}\d]+/u,'')));
+ // Title and author matches come before matches found only in the text
+ if(terms.length&&deep){const top=i=>terms.every(t=>P[i].h.includes(t));hits=[...hits.filter(top),...hits.filter(i=>!top(i))]}
+ $('who').hidden=!who;if(who){const n=P.filter(p=>p.a.includes(who)).length;$('wn').textContent=who;$('wc').textContent=n===1?'1 άρθρο στο ιστολόγιο':num(n)+' άρθρα στο ιστολόγιο'}
+ $('cnt').textContent=hits.length===1?'1 άρθρο':num(hits.length)+' άρθρα';draw();window.afterDraw?.()}
+function draw(){
+ $('list').innerHTML=hits.length?hits.slice(0,shown).map(card).join(''):`<div class="none"><h2>Δεν βρέθηκε άρθρο</h2><p>Δοκίμασε λιγότερες λέξεις ή μόνο το θέμα της λέξης, π.χ. «παραγραφ» αντί για «παραγραφής».</p><button class="btn" id="reset">Καθαρισμός όλων</button></div>`;
+ $('more').hidden=hits.length<=shown;$('more').textContent='Περισσότερα ('+num(hits.length-shown)+' ακόμα)'}
+function authors(){
+ const ts=parse($('q').value),L=A.filter(a=>ts.every(t=>a.f.includes(t))),az=$('asort').value==='az';
+ L.sort(az?(a,b)=>cmp(a.s,b.s):(a,b)=>b.n-a.n||cmp(a.s,b.s));
+ $('acnt').textContent=L.length===1?'1 αρθρογράφος':num(L.length)+' αρθρογράφοι';
+ let c='',h='';const ls=[];for(const a of L){const l=fold(a.s[0]).toUpperCase();if(az&&l!==c){c=l;ls.push(l);h+=`<h2 id="l-${l.charCodeAt(0)}">${l}</h2>`}h+=`<button data-a="${esc(a.a)}"><span>${hl(a.a,a.f,ts)}</span><b>${a.n}</b></button>`}
+ $('auth').innerHTML=h||'<p>Κανένας αρθρογράφος με αυτό το όνομα.</p>';$('az').innerHTML=ls.map(l=>`<button data-l="${l.charCodeAt(0)}" aria-label="Γράμμα ${l}">${l}</button>`).join('')}
+function show(){const v=location.hash==='#arthrografoi';$('v1').hidden=v;$('v2').hidden=!v;for(const[k,on]of[['n1',!v],['n2',v]])on?$(k).setAttribute('aria-current','page'):$(k).removeAttribute('aria-current');
+ $('deep').parentElement.hidden=v;$('q').placeholder=v?'Γράψε όνομα αρθρογράφου':'Γράψε λέξεις, π.χ. προσωρινή κράτηση';$('x').hidden=!$('q').value;if(P.length)v?authors():posts()}
+const fresh=()=>{shown=PAGE;show()};
+const pick=a=>{who=a;$('q').value='';$('year').value='';shown=PAGE;if(location.hash==='#arthrografoi')location.hash='arthra';else show();scrollTo(0,0)};
+let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(fresh,120)};
+$('x').onclick=()=>{$('q').value='';fresh();$('q').focus()};
+for(const k of['deep','year','sort','asort'])$(k).onchange=fresh;
+$('wx').onclick=()=>{who='';shown=PAGE;location.hash='arthrografoi'};
+$('more').onclick=()=>{shown+=PAGE;draw()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='reset'){who='';$('q').value='';$('year').value='';fresh()}else pick(b.dataset.a)};
+$('auth').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a)};
+$('az').onclick=e=>{const b=e.target.closest('button');if(b)$('l-'+b.dataset.l)?.scrollIntoView()};
+$('n1').onclick=()=>{if(who&&location.hash!=='#arthrografoi'){who='';fresh()}};
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+const get=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw Error(r.status);return r.json()};
+const prep=p=>{p.t=p.t.normalize('NFC');p.r=(p.r||'').normalize('NFC');p.x=undefined;p.ft=fold(p.t);p.h=p.ft+' | '+fold(p.a.join(' | ')+' '+(p.n||''))};
+function index(){
+ const m=new Map();for(const p of P)for(const a of p.a)m.set(a,(m.get(a)||0)+1);A=[...m].map(([a,n])=>({a,n,f:fold(a),s:sur(a)}));if(who&&!m.has(who))who='';
+ const y=$('year').value;$('year').length=1;for(const v of[...new Set(P.map(p=>p.d.slice(0,4)))].sort().reverse())$('year').add(new Option(v,v));$('year').value=y;if($('year').selectedIndex<0)$('year').value=''}
+// The texts come year by year, and only once someone searches inside them
+function texts(){
+ if(!Y||busy)return;const by=new Map(P.map(p=>[p.u,p])),L=Y;Y=null;
+ busy=(async()=>{let bad=0;for(const[i,[y,v]]of L.entries()){$('deepl').textContent=`Φόρτωση κειμένων: ${i+1} από ${L.length}…`;
+  try{const t=await get(`texts-${y}.json?v=${v}`);for(const u in t){const p=by.get(u);if(p){p.r=t[u].normalize('NFC');p.x=undefined}}if(terms.length&&!$('v1').hidden)posts()}catch{bad++}}
+  $('deepl').textContent=bad?'Μερικά κείμενα δεν φορτώθηκαν. Ανανέωσε τη σελίδα.':'Αναζήτηση και μέσα στα κείμενα'})()}
+window.app={$,fold,esc,day,num,parse,prep,index,show,fresh,pick,get P(){return P},set P(v){P=v},get A(){return A},get who(){return who},set who(v){who=v},set only(v){only=v}};
+if(!window.ADMIN)(async()=>{try{const d=await get('posts.json',{cache:'no-cache'});P=d.posts;Y=d.years;P.forEach(prep);index();show()}catch{$('cnt').textContent='Τα άρθρα δεν φορτώθηκαν. Ανανέωσε τη σελίδα.'}})();
+}
+</script></body></html>
